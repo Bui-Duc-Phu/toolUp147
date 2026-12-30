@@ -1,0 +1,54 @@
+﻿ALONHADAT AUTO UP 1.5 – HƯỚNG DẪN SỬ DỤNG
+=========================================
+
+YÊU CẦU
+- Windows 10/11, đã cài Google Chrome, có mạng.
+- Lần chạy đầu tool tự tải chromedriver đúng phiên bản Chrome (mất vài giây).
+- Tool dùng 1 CHROME RIÊNG (profile riêng), không đụng tới Chrome bạn đang dùng hằng ngày.
+
+CÁC NÚT
+- Lấy link bài đăng .. Mở Chrome của tool, đăng nhập, lấy toàn bộ tin đã duyệt vào bảng rồi đóng Chrome.
+                       Chạy riêng, chỉ cần bấm khi có tin mới / tin bị xóa (không phải lần nào cũng lấy).
+- Start Up tin ....... Up ngẫu nhiên từng tin trong bảng (tin chưa up trong vòng này).
+- Stop ............... Dừng và đóng Chrome.
+- Mở trình duyệt ..... Khi tool không chạy: mở Chrome của tool để bạn tự đăng nhập / kiểm tra.
+                       Đăng nhập xong (tick "Duy trì đăng nhập") thì đóng cửa sổ Chrome đó.
+                       Khi tool đang chạy: nút thành "Hiện trình duyệt" – hiện cửa sổ Chrome đang chạy.
+- Ẩn trình duyệt ..... Giấu cửa sổ Chrome đang chạy (tool vẫn chạy bình thường). Bấm lại để hiện.
+- Reset vòng ......... Coi tất cả tin là chưa up.
+- Lưu cài đặt ........ Lưu tài khoản và lịch chạy.
+- Mở thư mục ......... Thư mục chứa cài đặt, nhật ký, danh sách link (danh-sach-tin.csv mở bằng Excel).
+
+CÀI ĐẶT
+- Tài khoản / Mật khẩu .......... để tool tự đăng nhập. Để trống mật khẩu thì tool dùng phiên đăng nhập
+                                  sẵn trong Chrome của tool (đăng nhập tay bằng nút "Mở trình duyệt").
+- Thời gian chạy từ ... đến ..... ngoài giờ tool đóng Chrome và tự chờ (chạy qua đêm được, vd 20:00 → 02:00).
+- Giới hạn up/ngày .............. 0 = không giới hạn.
+- Up tin cách nhau .............. ngẫu nhiên trong khoảng (giây), tối thiểu 30 giây.
+- Đăng nhập lại sau ............. ngẫu nhiên (phút): đóng hẳn Chrome, nghỉ, mở lại, đăng nhập lại, up tiếp
+                                  các tin chưa up.
+- Nghỉ trước khi mở lại Chrome .. ngẫu nhiên (giây).
+- Ẩn trình duyệt khi chạy ....... Chrome chạy ẩn ngay từ đầu.
+- Đăng xuất & đăng nhập lại mỗi phiên.
+- Relogin nếu bị out ............ bị thoát tài khoản giữa chừng thì tự đăng nhập lại.
+- Up hết danh sách thì chạy vòng mới (không tick: up hết thì dừng).
+
+MÀN HÌNH
+- Đồng hồ đếm ngược: bao lâu nữa up tin tiếp theo / mở lại Chrome / tới giờ chạy.
+- Bảng bài đăng: tin đã up vòng này màu xanh, tin lỗi màu đỏ, tin đang up tô vàng.
+  Nhấp đúp 1 dòng để mở bài đăng.
+- Tắt tool rồi mở lại: tool nhớ các tin đã up và chạy tiếp các tin chưa up.
+
+LƯU Ý
+- Mỗi lần up trừ 1 lượt trong gói "Lượt Up" của tài khoản.
+- Không đăng nhập tài khoản này ở nơi khác trong lúc tool chạy: mỗi lần tool đăng nhập lại có thể làm phiên
+  ở nơi khác bị thoát ra (và ngược lại).
+- Alonhadat khóa tài khoản dùng phần mềm gửi yêu cầu liên tục. Tool đã được giới hạn:
+  nghỉ tối thiểu 30 giây giữa 2 lần up; tự dừng khi hết lượt up, lỗi 2 lần liên tiếp hoặc đăng nhập sai.
+- Khi trang đòi CAPTCHA: tool tạm dừng, phát nhạc lặp lại và hiện cửa sổ có hình mã phóng to.
+  Nhìn hình, gõ mã vào ô vàng (bỏ qua ký tự bị gạch) rồi bấm Enter. Đúng thì tool tự chạy tiếp, sai thì hiện hình mới.
+  Mỗi hình captcha được lưu vào thư mục "captcha" (bấm "Mở thư mục" để xem), tên file là ngày giờ.
+  Tool không tự giải captcha nên cần có người ở máy.
+  Bấm "Thử nhạc" để chỉnh loa trước, "Chọn nhạc…" để dùng bài riêng (mp3/wav). Máy phải bật loa.
+  Ô "Chờ captcha": quá số phút này mà chưa nhập thì tool dừng (mặc định 30 phút).
+- Dữ liệu (cả mật khẩu) lưu trên máy này: %LOCALAPPDATA%\AlonhadatAutoUp. Gỡ cài đặt sẽ xóa thư mục này.

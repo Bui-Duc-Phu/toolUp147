@@ -1,0 +1,49 @@
+ALONHADAT AUTO UP – BẢN PYTHON (SELENIUM)
+==========================================
+
+1. CÀI ĐẶT LẦN ĐẦU
+------------------
+- Cài Python 3.10 trở lên: https://www.python.org/downloads/
+  Khi cài, NHỚ TICK ô "Add python.exe to PATH".
+- Máy phải có Google Chrome.
+- Lần đầu: nhấp đúp CHAY.bat (tự cài thư viện selenium, cần mạng) rồi mở tool.
+- Các lần sau: nhấp đúp thẳng file AlonhadatAutoUp.pyw – chỉ hiện 1 cửa sổ tool, không có cửa sổ đen terminal.
+- Muốn mở là tự chạy luôn (vd đặt lịch bằng Task Scheduler / shortcut):  pythonw AlonhadatAutoUp.pyw --start
+  (Selenium tự tải chromedriver đúng phiên bản Chrome, không cần cài thêm gì.)
+
+   * Không muốn cài Python trên máy khách: trên một máy có Python, nhấp đúp BUILD-EXE.bat
+     -> được file dist\AlonhadatAutoUp.exe. Copy file .exe sang máy khách, nhấp đúp là chạy.
+
+2. SỬ DỤNG
+----------
+- Nhập Số điện thoại + Mật khẩu alonhadat.
+- Chỉnh các mục:
+    Chạy từ giờ / Đến giờ ............ ngoài khung giờ tool đóng Chrome và chờ (chạy qua đêm được, vd 20:00 -> 02:00)
+    Nghỉ giữa 2 lần up (giây) ........ ngẫu nhiên trong khoảng tối thiểu – tối đa (tối thiểu 30s)
+    Đóng Chrome & đăng nhập lại sau .. ngẫu nhiên 15–20 phút: đóng hẳn Chrome, nghỉ, mở Chrome mới, đăng nhập lại
+    Nghỉ trước khi mở lại Chrome ...... ngẫu nhiên (giây)
+    Giới hạn up / ngày ................ 0 = không giới hạn
+    Khi up hết danh sách .............. loop = xáo lại chạy vòng mới, stop = dừng
+    Chạy ngầm ......................... không hiện cửa sổ Chrome
+- Bấm START: tool mở Chrome, tự gõ tài khoản/mật khẩu đăng nhập, lấy toàn bộ tin, up ngẫu nhiên từng tin.
+- Bấm STOP để dừng (Chrome sẽ đóng).
+- "Mở DS link (CSV)": mở danh sách mã tin – tiêu đề – link (tự cập nhật mỗi lần đăng nhập).
+- "Reset vòng": coi tất cả tin là chưa up.
+
+Tắt tool rồi mở lại: tool nhớ các tin đã up trong vòng hiện tại và chạy tiếp các tin chưa up.
+
+3. CÁC FILE TOOL TẠO RA (cùng thư mục)
+-------------------------------------
+    config.json ........ cài đặt (CÓ LƯU MẬT KHẨU – không gửi file này cho người khác)
+    state.json ......... tin đã up trong vòng, số lần up hôm nay
+    danh-sach-tin.csv .. danh sách link tin
+    log.txt ............ nhật ký
+
+4. AN TOÀN TÀI KHOẢN
+--------------------
+Alonhadat có thông báo khóa tài khoản dùng phần mềm gửi yêu cầu liên tục (nhất là khi đã hết lượt up).
+Tool được làm để tránh điều đó:
+- Nghỉ tối thiểu 30 giây giữa 2 lần up (mặc định 2–5 phút).
+- Tự dừng khi: hết lượt up, lỗi 2 lần liên tiếp, đăng nhập thất bại.
+- Khi trang đòi CAPTCHA lúc up: tool mở trang Quản lý trong cửa sổ Chrome và chờ tối đa 5 phút để bạn
+  tự bấm "Up tính phí" 1 tin và nhập mã, sau đó chạy tiếp. (Nếu đang chạy ngầm thì tool dừng và báo.)
